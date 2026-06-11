@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres
+    container_name: case-worker-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - ./$HANDLE_HOME/data/postgres-inventory:/var/lib/postgresql/data
+      - ./config/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    ports:
+      - "5432:5432"
+    restart: always

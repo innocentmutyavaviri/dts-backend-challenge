@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: dts-developer-challenge
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: admin
+    hikari:
+      connection-init-sql: SELECT 1 FOR UPDATE;
+      connection-timeout: 2000
+      schema: case_worker
+  sql:
+    init:
+      mode: always
+  flyway:
+    locations: classpath:db/migrations
+  springdoc:
+    swagger-ui:
+      path: /swagger-ui.html
+    api-docs:
+      path: /api-docs
+server:
+  port: 8087
